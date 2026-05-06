@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Farm Insight Advisor</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #e8f5e9;
+            text-align: center;
+        }
+
+        h1 {
+            color: green;
+        }
+
+        .form-container {
+            background: white;
+            padding: 20px;
+            width: 300px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        input, select {
+            margin: 10px;
+            padding: 10px;
+            width: 90%;
+        }
+
+        button {
+            background: green;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            background: white;
+            padding: 15px;
+            width: 350px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🌾 Farm Insight Advisor</h1>
+
+<div class="form-container">
+    <input type="text" id="name" placeholder="Farmer Name">
+
+    <select id="soil">
+        <option value="">Select Soil Type</option>
+        <option value="loamy">Loamy</option>
+        <option value="clay">Clay</option>
+        <option value="sandy">Sandy</option>
+    </select>
+
+    <select id="season">
+        <option value="">Select Season</option>
+        <option value="kharif">Kharif</option>
+        <option value="rabi">Rabi</option>
+    </select>
+
+    <input type="number" id="acres" placeholder="Number of Acres">
+    <input type="number" id="budget" placeholder="Budget">
+
+    <button onclick="getRecommendation()">Get Recommendation</button>
+</div>
+
+<div id="result"></div>
+
+<script>
+function getRecommendation() {
+
+    let name = document.getElementById("name").value;
+    let soil = document.getElementById("soil").value;
+    let season = document.getElementById("season").value;
+    let acres = parseFloat(document.getElementById("acres").value);
+    let budget = parseFloat(document.getElementById("budget").value);
+
+    let crop = {};
+    
+    if (soil === "loamy" && season === "kharif") {
+        crop = {
+            name: "Rice",
+            duration: "120-150 days",
+            diseases: ["Blast", "Brown Spot", "Sheath Blight"],
+            medicines: ["Tricyclazole", "Mancozeb", "Validamycin"],
+            incomePerAcre: 40000,
+            expensePerAcre: 22000
+        };
+    }
+    else if (soil === "clay") {
+        crop = {
+            name: "Wheat",
+            duration: "110-130 days",
+            diseases: ["Rust", "Smut", "Mildew"],
+            medicines: ["Propiconazole", "Carbendazim"],
+            incomePerAcre: 35000,
+            expensePerAcre: 18000
+        };
+    }
+    else if (budget > 50000) {
+        crop = {
+            name: "Sugarcane",
+            duration: "10-12 months",
+            diseases: ["Red Rot", "Wilt"],
+            medicines: ["Carbendazim", "Copper Fungicide"],
+            incomePerAcre: 60000,
+            expensePerAcre: 32000
+        };
+    }
+    else {
+        crop = {
+            name: "Vegetables",
+            duration: "60-90 days",
+            diseases: ["Leaf Spot", "Aphids"],
+            medicines: ["Neem Oil", "Copper Fungicide"],
+            incomePerAcre: 25000,
+            expensePerAcre: 12000
+        };
+    }
+
+    let totalIncome = crop.incomePerAcre * acres;
+    let totalExpense = crop.expensePerAcre * acres;
+    let profit = totalIncome - totalExpense;
+
+    if (budget < totalExpense) {
+        document.getElementById("result").innerHTML =
+            "<h3 style='color:red;'>Budget too low!</h3>";
+        return;
+    }
+
+    document.getElementById("result").innerHTML = `
+        <h2>👨‍🌾 ${name}</h2>
+        <p><b>🌾 Crop:</b> ${crop.name}</p>
+        <p><b>⏱ Duration:</b> ${crop.duration}</p>
+        <p><b>🦠 Diseases:</b> ${crop.diseases.join(", ")}</p>
+        <p><b>💊 Medicines:</b> ${crop.medicines.join(", ")}</p>
+        <p><b>💰 Income:</b> ₹${totalIncome}</p>
+        <p><b>💸 Expenditure:</b> ₹${totalExpense}</p>
+        <p><b>📈 Profit:</b> ₹${profit}</p>
+    `;
+}
+</script>
+
+</body>
+</html>
